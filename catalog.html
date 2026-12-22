@@ -7,6 +7,10 @@
   <title>Каталог товаров — учебный интернет-магазин SnowForAll</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -68,24 +72,30 @@
         <h2>Фильтры</h2>
 
         <form class="filters-form" action="#" method="get">
-          <fieldset>
-            <legend>Категория</legend>
+          <div class="catalog-controls__field">
+            <label for="catalog-search">Поиск товара</label>
+            <input id="catalog-search" class="catalog-controls__input" type="search" placeholder="Введите название товара" autocomplete="off">
+          </div>
 
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
+          <div class="catalog-controls__field">
+            <label for="category-filter">Категория</label>
+            <select id="category-filter" class="catalog-controls__select">
+              <option value="all">Все категории</option>
+              <option value="kitchen">Натуральный снег</option>
+              <option value="home">Искусственный снег</option>
+            </select>
+          </div>
 
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
+          <div class="catalog-controls__field">
+            <label for="sort-select">Сортировка</label>
+            <select id="sort-select" class="catalog-controls__select">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию А-Я</option>
+            </select>
+          </div>
 
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
 
           <fieldset>
             <legend>Цена</legend>
@@ -104,7 +114,10 @@
       <section class="catalog-products">
         <h2>Список товаров</h2>
 
-        <div class="products-grid">
+        <p class="catalog-count" aria-live="polite"></p>
+        <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+
+        <div class="products-grid" data-products-container>
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Мешок со снегом</h3>
             <img class="product-card__image" src="images/snow-bag.svg" alt="Мешок со снегом">
